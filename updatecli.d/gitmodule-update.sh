@@ -1,24 +1,26 @@
 #!/bin/sh
-# This script updates the git submodule passed as first argument to the ref
-# passed as second argument.
-# Usage: ./gitmodule-update.sh <submodule-path> <ref>
+# This script updates the git submodule passed as first argument.
+# The target ref is read from .gitmodules (branch field).
+# If the ref is a tag (not a remote branch), it falls back to a tag checkout.
+# Usage: ./gitmodule-update.sh <submodule-path>
 
 set -e
 SUBMODULE_PATH=$1
-REF=$2
-if [ -z "$SUBMODULE_PATH" ] || [ -z "$REF" ]; then
-    echo "Usage: $0 <submodule-path> <ref>"
+if [ -z "$SUBMODULE_PATH" ]; then
+    echo "Usage: $0 <submodule-path>"
     exit 1
 fi
 
-update_submodule() {
-    local path=$1
-    local ref=$2
+REF=$(git config -f .gitmodules "submodule.${SUBMODULE_PATH}.branch")
+if [ -z "$REF" ]; then
+    echo "No branch configured for submodule '$SUBMODULE_PATH' in .gitmodules"
+    exit 1
+fi
 
-    echo "Updating submodule at '$path' to ref '$ref'"
+echo "Updating submodule at '$SUBMODULE_PATH' to ref '$REF'"
 
-    git submodule set-branch --branch "$ref" "$path"
-    git submodule update --remote "$path"
-}
-
-update_submodule "$SUBMODULE_PATH" "$REF"
+git submodule set-branch --branch "$REF" "$SUBMODULE_PATH"
+if ! git submodule update --remote "$SUBMODULE_PATH" 2>/dev/null; then
+    echo "Ref '$REF' is not a remote branch, trying as tag..."
+    (cd "$SUBMODULE_PATH" && git fetch --tags && git checkout "$REF")
+fi
