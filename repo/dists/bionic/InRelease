@@ -1,27 +1,27 @@
 -----BEGIN PGP SIGNED MESSAGE-----
-Hash: SHA512
+Hash: SHA256
 
 Codename: bionic
-Date: Tue, 29 Dec 2026 21:27:26 UTC
+Date: Tue, 29 Dec 2026 23:06:30 UTC
 Architectures: arm64
 Components: main
 Description: alxgomz/indi-jetson-nano
 MD5Sum:
- d41d8cd98f00b204e9800998ecf8427e 0 main/binary-arm64/Packages
- 7029066c27ac6f5ef18d660d5741979a 20 main/binary-arm64/Packages.gz
+ 4dcd3b98e6b3babf1722745eb6d2f3a2 17601 main/binary-arm64/Packages
+ f162e3d72a229ffc31ed373227f410c8 5203 main/binary-arm64/Packages.gz
  8b6273e0149e4efb6633bb000ce82309 74 main/binary-arm64/Release
 SHA1:
- da39a3ee5e6b4b0d3255bfef95601890afd80709 0 main/binary-arm64/Packages
- 46c6643f07aa7f6bfe7118de926b86defc5087c4 20 main/binary-arm64/Packages.gz
+ dff70de07899f9413f68d0dca3681554635636a4 17601 main/binary-arm64/Packages
+ ce240fb4b9ad755fed6921f36818960e8b18b90a 5203 main/binary-arm64/Packages.gz
  2075ec648c5613edb53b9b5b2ee81dc32ac5d67c 74 main/binary-arm64/Release
 SHA256:
- e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 0 main/binary-arm64/Packages
- 59869db34853933b239f1e2219cf7d431da006aa919635478511fabbfc8849d2 20 main/binary-arm64/Packages.gz
+ f792cf6e0f7c0aa72820c4904d8e6d286174b10feb17222dd6e1159505d9880c 17601 main/binary-arm64/Packages
+ b4e1bf8455a57c3974baf595cc88b26c370561d79236dc4d222b7885c0446e7a 5203 main/binary-arm64/Packages.gz
  2d9280dc69facccfa3cb4afdd2ff343823654aa30c3f80caef8624c68ab0927e 74 main/binary-arm64/Release
 -----BEGIN PGP SIGNATURE-----
 
-iHUEARYKAB0WIQT9O+XMGLWKctkgIX31E57lZjdKawUCazQl3QAKCRD1E57lZjdK
-a7MLAP97XCYRwZrqtU/BG/jkRckPnU/pYu9oeJEK5C6d7AIbugEA2yVPPo1aqbwX
-zLMEurjo/5TZ7fyIOeTcZKXL+mAsUQ4=
-=8nhv
+iHUEARYIAB0WIQT9O+XMGLWKctkgIX31E57lZjdKawUCazQ89wAKCRD1E57lZjdK
+a58LAQDVQmOim4KVGnOLJbNqlWMJInI6URdYDHeM+dBoOCAHzQD+P7hM3z08xBLO
+EZZA7TUBlqO8B8t9hBoZVwJjTky9LgQ=
+=cpie
 -----END PGP SIGNATURE-----
