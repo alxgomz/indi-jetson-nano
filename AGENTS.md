@@ -36,6 +36,17 @@ docker run --rm \
   `SPC900NC.diff` patches the V4L2 driver). `kernel/*/pwc-lxled.diff` are host
   kernel patches, not applied by the build.
 
+## Tests locaux non-Jetson (.local/)
+
+Le répertoire `.local/` contient les ports du patch `pwc-lxled` pour des
+noyaux hôtes autres que le Jetson Nano (par exemple `6.12`, `7.3` sur un
+laptop x86_64 Debian). Ces patchs **ne sont pas appliqués par le build** et
+ne doivent jamais être mergés dans `kernel/` : ce dernier est réservé aux
+versions cible du Jetson (actuellement `4.9` et `5.10`, Ubuntu 18.04
+bionic / arm64).
+
+`.local/` est ignoré par git (voir `.gitignore`) : n'y commitez rien.
+
 ## Config files that drive everything
 
 - `INDI_VERSION` — INDI core version (also used to fetch matching libtoupcam blob).
