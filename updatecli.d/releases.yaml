@@ -63,4 +63,3 @@ targets:
     kind: shell
     spec:
       command: ./updatecli.d/gitmodule-update.sh phd2
-    scmid: self
