@@ -25,10 +25,11 @@ sources:
     spec:
       owner: indilib
       repository: indi
-      token: "{{ requiredEnv `UPDATECLI_GITHUB_TOKEN` }}" 
+      token: "{{ requiredEnv `UPDATECLI_GITHUB_TOKEN` }}"
       versionFilter:
         kind: semver
         pattern: "~2"
+
 actions:
   pullrequest:
     kind: github/pullrequest
@@ -40,27 +41,57 @@ actions:
         latest released versions.
       labels:
         - automated-update
+
+# Every target needs `scmid: self` (otherwise changes stay in the runner
+# checkout and no PR is opened) and a `name` (required with an scm, used as
+# commit message).
 targets:
   indi-version-file:
-    sourceid: indicore
+    name: Bump INDI_VERSION
     kind: file
+    sourceid: indicore
+    scmid: self
     transformers:
       - trimprefix: v
     spec:
       file: INDI_VERSION
-  indi-module:
+  indi-gitmodules:
+    name: Track INDI release in .gitmodules
+    kind: file
     sourceid: indicore
-    kind: shell
-    spec:
-      command: ./updatecli.d/gitmodule-update.sh indi
-  indi3rd-module:
-    sourceid: indicore
-    kind: shell
-    spec:
-      command: ./updatecli.d/gitmodule-update.sh indi-3rdparty
-  phd2-module:
-    sourceid: phd2
-    kind: shell
-    spec:
-      command: ./updatecli.d/gitmodule-update.sh phd2
     scmid: self
+    spec:
+      file: .gitmodules
+      matchpattern: '(\[submodule "indi"\][^\[]*branch = )\S+'
+      replacepattern: '${1}{{ source "indicore" }}'
+  indi-module:
+    name: Bump indi submodule
+    kind: shell
+    sourceid: indicore
+    scmid: self
+    spec:
+      command: ./scripts/gitmodule-update.sh indi
+  # The fork's ubuntu-18.04 branch is rebased manually; just follow its tip.
+  indi3rd-module:
+    name: Bump indi-3rdparty submodule
+    kind: shell
+    disablesourceinput: true
+    scmid: self
+    spec:
+      command: ./scripts/gitmodule-update.sh indi-3rdparty
+  phd2-gitmodules:
+    name: Track PHD2 release in .gitmodules
+    kind: file
+    sourceid: phd2
+    scmid: self
+    spec:
+      file: .gitmodules
+      matchpattern: '(\[submodule "phd2"\][^\[]*branch = )\S+'
+      replacepattern: '${1}{{ source "phd2" }}'
+  phd2-module:
+    name: Bump phd2 submodule
+    kind: shell
+    sourceid: phd2
+    scmid: self
+    spec:
+      command: ./scripts/gitmodule-update.sh phd2
