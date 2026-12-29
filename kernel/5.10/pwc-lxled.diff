@@ -1,17 +1,16 @@
-Seulement dans /usr/src/linux-source-5.10/drivers/media/usb/pwc: Module.symvers
-diff --color -ru pwc5.10/pwc-ctrl.c /usr/src/linux-source-5.10/drivers/media/usb/pwc/pwc-ctrl.c
---- a/pwc-ctrl.c	2021-09-30 10:11:08.000000000 +0200
-+++ b/gpwc-ctrl.c	2021-10-19 00:23:30.367756655 +0200
+diff --git a/drivers/media/usb/pwc/pwc-ctrl.c b/drivers/media/usb/pwc/pwc-ctrl.c
+--- a/drivers/media/usb/pwc/pwc-ctrl.c
++++ b/drivers/media/usb/pwc/pwc-ctrl.c
 @@ -5,6 +5,13 @@
     (C) 1999-2003 Nemosoft Unv.
     (C) 2004-2006 Luc Saillard (luc@saillard.org)
     (C) 2011 Hans de Goede <hdegoede@redhat.com>
-+   (C) 2015 <geehalel@gmail.com>                                                                                                                                                                                                               
-+                                                                                                                                                                                                                                               
-+   NOTE: this version adds V4L2 controls (V4L2_CID_FLASH_STROBE/STROBE_STOP)                                                                                                                                                                   
-+   to drive the led present on some cameras. It also synchronously sets the                                                                                                                                                                    
-+   video mode when power_save is off. This allows Long Exposure modded cameras                                                                                                                                                                 
-+   to capture the frame (normally the video mode is asynchrosnously set in                                                                                                                                                                     
++   (C) 2015 <geehalel@gmail.com>
++
++   NOTE: this version adds V4L2 controls (V4L2_CID_FLASH_STROBE/STROBE_STOP)
++   to drive the led present on some cameras. It also synchronously sets the
++   video mode when power_save is off. This allows Long Exposure modded cameras
++   to capture the frame (normally the video mode is asynchrosnously set in
 +   the camera when streaming starts, this resets the CCD).
  
     NOTE: this version of pwc is an unofficial (modified) release of pwc & pcwx
@@ -28,9 +27,18 @@ diff --color -ru pwc5.10/pwc-ctrl.c /usr/src/linux-source-5.10/drivers/media/usb
  	if (DEVICE_USE_CODEC1(pdev->type)) {
  		ret = set_video_mode_Nala(pdev, size, pixfmt, frames,
  					  compression, send_to_cam);
-diff --color -ru pwc5.10/pwc.h /usr/src/linux-source-5.10/drivers/media/usb/pwc/pwc.h
---- a/pwc.h	2021-09-30 10:11:08.000000000 +0200
-+++ b/gpwc.h	2021-10-18 23:18:56.087850387 +0200
+@@ -517,7 +529,7 @@
+ 	if (r < 0)
+ 		PWC_ERROR("Failed to set LED on/off time (%d)\n", r);
+ 
+-	return r;
++	return 0;
+ }
+ 
+ #ifdef CONFIG_USB_PWC_DEBUG
+diff --git a/drivers/media/usb/pwc/pwc.h b/drivers/media/usb/pwc/pwc.h
+--- a/drivers/media/usb/pwc/pwc.h
++++ b/drivers/media/usb/pwc/pwc.h
 @@ -337,12 +337,15 @@
  	};
  	/* CODEC3 models have both gain and exposure controlled by autogain */
@@ -47,9 +55,9 @@ diff --color -ru pwc5.10/pwc.h /usr/src/linux-source-5.10/drivers/media/usb/pwc/
  
  /** Functions in pwc-misc.c */
  /* sizes in pixels */
-diff --color -ru pwc5.10/pwc-if.c /usr/src/linux-source-5.10/drivers/media/usb/pwc/pwc-if.c
---- a/pwc-if.c	2021-09-30 10:11:08.000000000 +0200
-+++ b/gpwc-if.c	2021-10-18 23:36:00.860380047 +0200
+diff --git a/drivers/media/usb/pwc/pwc-if.c b/drivers/media/usb/pwc/pwc-if.c
+--- a/drivers/media/usb/pwc/pwc-if.c
++++ b/drivers/media/usb/pwc/pwc-if.c
 @@ -133,6 +133,7 @@
  #endif
  static int power_save = -1;
@@ -58,7 +66,7 @@ diff --color -ru pwc5.10/pwc-if.c /usr/src/linux-source-5.10/drivers/media/usb/p
  
  /***/
  
-@@ -416,8 +417,10 @@
+@@ -412,8 +413,10 @@
  retry:
  	/* We first try with low compression and then retry with a higher
  	   compression setting if there is not enough bandwidth. */
@@ -70,7 +78,7 @@ diff --color -ru pwc5.10/pwc-if.c /usr/src/linux-source-5.10/drivers/media/usb/p
  
  	/* Get the current alternate interface, adjust packet size */
  	intf = usb_ifnum_to_if(udev, 0);
-@@ -718,12 +721,12 @@
+@@ -714,12 +717,12 @@
  		return -ERESTARTSYS;
  	/* Turn on camera and set LEDS on */
  	pwc_camera_power(pdev, 1);
@@ -85,7 +93,7 @@ diff --color -ru pwc5.10/pwc-if.c /usr/src/linux-source-5.10/drivers/media/usb/p
  		pwc_camera_power(pdev, 0);
  		/* And cleanup any queued bufs!! */
  		pwc_cleanup_queued_bufs(pdev, VB2_BUF_STATE_QUEUED);
-@@ -739,12 +742,12 @@
+@@ -735,7 +738,7 @@
  
  	mutex_lock(&pdev->v4l2_lock);
  	if (pdev->udev) {
@@ -94,13 +102,7 @@ diff --color -ru pwc5.10/pwc-if.c /usr/src/linux-source-5.10/drivers/media/usb/p
  		pwc_camera_power(pdev, 0);
  		pwc_isoc_cleanup(pdev);
  	}
- 
--	pwc_cleanup_queued_bufs(pdev, VB2_BUF_STATE_ERROR);
-+	pwc_cleanup_queued_bufs(pdev, VB2_BUF_STATE_QUEUED);
- 	if (pdev->fill_buf)
- 		vb2_buffer_done(&pdev->fill_buf->vb.vb2_buf,
- 				VB2_BUF_STATE_ERROR);
-@@ -1215,14 +1218,16 @@
+@@ -1211,14 +1214,16 @@
  #endif
  module_param(power_save, int, 0644);
  module_param_array(leds, int, &leds_nargs, 0444);
@@ -118,9 +120,9 @@ diff --color -ru pwc5.10/pwc-if.c /usr/src/linux-source-5.10/drivers/media/usb/p
  MODULE_AUTHOR("Luc Saillard <luc@saillard.org>");
  MODULE_LICENSE("GPL");
  MODULE_ALIAS("pwcx");
-diff --color -ru pwc5.10/pwc-v4l.c /usr/src/linux-source-5.10/drivers/media/usb/pwc/pwc-v4l.c
---- a/pwc-v4l.c	2021-09-30 10:11:08.000000000 +0200
-+++ b/gpwc-v4l.c	2021-10-18 23:31:49.273083568 +0200
+diff --git a/drivers/media/usb/pwc/pwc-v4l.c b/drivers/media/usb/pwc/pwc-v4l.c
+--- a/drivers/media/usb/pwc/pwc-v4l.c
++++ b/drivers/media/usb/pwc/pwc-v4l.c
 @@ -4,6 +4,13 @@
     (C) 1999-2004 Nemosoft Unv.
     (C) 2004-2006 Luc Saillard (luc@saillard.org)
