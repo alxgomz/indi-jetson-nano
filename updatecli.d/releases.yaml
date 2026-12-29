@@ -1,0 +1,66 @@
+scms:
+  self:
+    kind: github
+    spec:
+      branch: main
+      owner: "{{ requiredEnv `GITHUB_REPOSITORY_OWNER` }}"
+      repository: indi-jetson-nano
+      submodules: false
+      token: "{{ requiredEnv `UPDATECLI_GITHUB_TOKEN` }}"
+      user: Updatecli Bot
+      email: updatecli@horoa.net
+
+sources:
+  phd2:
+    kind: githubrelease
+    spec:
+      owner: OpenPHDGuiding
+      repository: phd2
+      token: "{{ requiredEnv `UPDATECLI_GITHUB_TOKEN` }}"
+      versionFilter:
+        kind: semver
+        pattern: "~2.6"
+  indicore:
+    kind: githubrelease
+    spec:
+      owner: indilib
+      repository: indi
+      token: "{{ requiredEnv `UPDATECLI_GITHUB_TOKEN` }}" 
+      versionFilter:
+        kind: semver
+        pattern: "~2"
+actions:
+  pullrequest:
+    kind: github/pullrequest
+    scmid: self
+    spec:
+      title: Update INDI Core, 3rd Party Modules, and PHD2 to Latest releases
+      body: |
+        This PR updates the INDI core, INDI 3rd party modules, and PHD2 to their
+        latest released versions.
+      labels:
+        - automated-update
+targets:
+  indi-version-file:
+    sourceid: indicore
+    kind: file
+    transformers:
+      - trimprefix: v
+    spec:
+      file: INDI_VERSION
+  indi-module:
+    sourceid: indicore
+    kind: shell
+    spec:
+      command: ./updatecli.d/gitmodule-update.sh indi
+  indi3rd-module:
+    sourceid: indicore
+    kind: shell
+    spec:
+      command: ./updatecli.d/gitmodule-update.sh indi-3rdparty
+  phd2-module:
+    sourceid: phd2
+    kind: shell
+    spec:
+      command: ./updatecli.d/gitmodule-update.sh phd2
+    scmid: self
