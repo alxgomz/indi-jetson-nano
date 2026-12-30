@@ -57,9 +57,17 @@ bionic / arm64).
 ## CI / release flow
 
 - `docker-build.yml`: rebuilds/pushes `indi-builder` image on changes to
-  `Dockerfile`/`entrypoint.sh`. Bump `DOCKER_TAG` when changing these.
+  `Dockerfile`/`entrypoint.sh` on `main` (or manually, to test a branch). Bump
+  `DOCKER_TAG` when changing these.
 - `packages-build.yml`: manual (`workflow_dispatch`) — builds all `.deb`s and
   publishes them to the `debs` branch as an APT repo (arch arm64, suite bionic).
+  Built `.deb`s are cached per component (libXISF, INDI, 3rd-party, PHD2); each
+  cache key includes the keys of its build dependencies, so only components whose
+  sources or dependencies changed are rebuilt. Caches are saved right after the
+  build, so re-running a failed publish does not rebuild anything.
+  reprepro rejects a `.deb` whose name already exists in `debs` with a different
+  checksum (e.g. PHD2 rebuilt against a new INDI without a PHD2 version bump):
+  remove the old file from the `debs` branch by hand before publishing.
 - `repo.yml`: deploys the `debs` branch APT repo to GitHub Pages.
 - `updatecli.yml` + `updatecli.d/`: weekly automation that bumps `INDI_VERSION`
   and submodule refs via `gitmodule-update.sh`, opening a PR.

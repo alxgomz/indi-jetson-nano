@@ -12,7 +12,7 @@ case $ARCH in
     ;;
     *)
         echo "Unknown architecture $ARCH. Aborting compilation."
-        ecit 1
+        exit 1
     ;;
 esac
 
@@ -49,7 +49,7 @@ build_indi() {
 }
 
 # Build XISF
-if [ -z libxisf{,-dev}_*_${PKG_ARCH}.deb ]; then echo "No XISF package found, building it"
+if ! compgen -G "libxisf_*_${PKG_ARCH}.deb" > /dev/null; then echo "No XISF package found, building it"
     build_xisf
 fi
 dpkg -i libxisf{,-dev}_*_${PKG_ARCH}.deb
@@ -68,7 +68,10 @@ dpkg -i libindi-dev_${INDI_VERSION#v*}_${PKG_ARCH}.deb \
 pushd indi-3rdparty
 chmod +x debian/*/rules
 while read p; do echo -e "\n######### Compiling $p package #########\n"
-    [ -d deb_$p ] || ./make_deb_pkgs $p
+    if ! compgen -G "${p}_*_${PKG_ARCH}.deb" > /dev/null; then
+        rm -rf deb_$p
+        ./make_deb_pkgs $p
+    fi
     if [[ "$p" =~ ^lib ]]; then echo "Installing compiled library $p as it may be required by subsequent packages"
         dpkg -i ${p}_*_${PKG_ARCH}.deb
     fi
@@ -77,7 +80,7 @@ done <<< "$INDI_3RD_PARTY_DRIVERS"
 popd
 
 # Build PHD2
-if [ -z phd2_*_${PKG_ARCH}.deb ]; then echo "No PHD2 package found, building it"
+if ! compgen -G "phd2_*_${PKG_ARCH}.deb" > /dev/null; then echo "No PHD2 package found, building it"
     build_phd2
 fi
 dpkg -i phd2_*_${PKG_ARCH}.deb

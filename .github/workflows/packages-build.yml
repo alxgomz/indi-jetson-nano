@@ -4,6 +4,7 @@ on:
 
 env:
   APT_PUBKEY_PATH: indi-jetson-nano-keyring.asc
+  BUILDER_IMAGE: alxgomz/indi-builder:2.3.1
 
 permissions:
   contents: write
@@ -17,6 +18,49 @@ jobs:
         with:
           submodules: true
 
+      # Each cache key embeds the keys of the packages it is built against, so
+      # bumping a dependency invalidates everything downstream of it.
+      - name: Compute package cache keys
+        id: keys
+        run: |
+          base="${BUILDER_IMAGE##*:}-${{ hashFiles('Dockerfile', 'entrypoint.sh') }}"
+          xisf="$base-xisf-$(git rev-parse HEAD:libXISF)"
+          indi="$xisf-indi-$(git rev-parse HEAD:indi)-${{ hashFiles('INDI_VERSION', 'patches/*.diff') }}"
+          echo "xisf=$xisf" >> "$GITHUB_OUTPUT"
+          echo "indi=$indi" >> "$GITHUB_OUTPUT"
+          echo "indi3rd=$indi-3rd-$(git rev-parse HEAD:indi-3rdparty)-${{ hashFiles('INDI_3RD_PARTY_DRIVERS') }}" >> "$GITHUB_OUTPUT"
+          echo "phd2=$indi-phd2-$(git rev-parse HEAD:phd2)" >> "$GITHUB_OUTPUT"
+
+      - name: Restore libXISF packages
+        id: cache-xisf
+        uses: actions/cache/restore@v5
+        with:
+          path: libxisf*.deb
+          key: debs-${{ steps.keys.outputs.xisf }}
+
+      - name: Restore INDI packages
+        id: cache-indi
+        uses: actions/cache/restore@v5
+        with:
+          path: |
+            libindi*.deb
+            indi-bin_*.deb
+          key: debs-${{ steps.keys.outputs.indi }}
+
+      - name: Restore INDI 3rd-party packages
+        id: cache-indi3rd
+        uses: actions/cache/restore@v5
+        with:
+          path: indi-3rdparty/*.deb
+          key: debs-${{ steps.keys.outputs.indi3rd }}
+
+      - name: Restore PHD2 packages
+        id: cache-phd2
+        uses: actions/cache/restore@v5
+        with:
+          path: phd2*.deb
+          key: debs-${{ steps.keys.outputs.phd2 }}
+
       - name: Build packages on Ubuntu 18.04 ARM64 image
         run: |
           docker run --rm \
@@ -24,8 +68,40 @@ jobs:
             -e DEB_BUILD_PROFILES=noautodbgsym \
             -e INDI_VERSION="$(cat INDI_VERSION)" \
             -e INDI_3RD_PARTY_DRIVERS="$(cat INDI_3RD_PARTY_DRIVERS)" \
-            -v $PWD:/usr/src/ alxgomz/indi-builder:2.3.0 && \
+            -v $PWD:/usr/src/ "$BUILDER_IMAGE" && \
           find . -type f -name "*-dbg_*.deb" -delete
+
+      # Saved right after the build so that a failing publish step can be
+      # re-run without rebuilding anything.
+      - name: Save libXISF packages
+        if: steps.cache-xisf.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v5
+        with:
+          path: libxisf*.deb
+          key: debs-${{ steps.keys.outputs.xisf }}
+
+      - name: Save INDI packages
+        if: steps.cache-indi.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v5
+        with:
+          path: |
+            libindi*.deb
+            indi-bin_*.deb
+          key: debs-${{ steps.keys.outputs.indi }}
+
+      - name: Save INDI 3rd-party packages
+        if: steps.cache-indi3rd.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v5
+        with:
+          path: indi-3rdparty/*.deb
+          key: debs-${{ steps.keys.outputs.indi3rd }}
+
+      - name: Save PHD2 packages
+        if: steps.cache-phd2.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v5
+        with:
+          path: phd2*.deb
+          key: debs-${{ steps.keys.outputs.phd2 }}
 
       - name: Get APT repo public key
         id: apt_pub_key
