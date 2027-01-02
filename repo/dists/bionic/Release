@@ -1,17 +1,17 @@
 Codename: bionic
-Date: Sat, 02 Jan 2027 16:31:58 UTC
+Date: Sat, 02 Jan 2027 16:45:21 UTC
 Architectures: arm64
 Components: main
 Description: alxgomz/indi-jetson-nano
 MD5Sum:
- d41d8cd98f00b204e9800998ecf8427e 0 main/binary-arm64/Packages
- 7029066c27ac6f5ef18d660d5741979a 20 main/binary-arm64/Packages.gz
+ 00c6a3caacb19506a4e39a085095d795 17607 main/binary-arm64/Packages
+ 198b0cff3a20481310a7f768184eaff6 5208 main/binary-arm64/Packages.gz
  8b6273e0149e4efb6633bb000ce82309 74 main/binary-arm64/Release
 SHA1:
- da39a3ee5e6b4b0d3255bfef95601890afd80709 0 main/binary-arm64/Packages
- 46c6643f07aa7f6bfe7118de926b86defc5087c4 20 main/binary-arm64/Packages.gz
+ 8bb27d3807d9260618b731a80b7729e810a31c51 17607 main/binary-arm64/Packages
+ 4e916de62e5f6c66f0ec6cd58c0594d99497a4a0 5208 main/binary-arm64/Packages.gz
  2075ec648c5613edb53b9b5b2ee81dc32ac5d67c 74 main/binary-arm64/Release
 SHA256:
- e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 0 main/binary-arm64/Packages
- 59869db34853933b239f1e2219cf7d431da006aa919635478511fabbfc8849d2 20 main/binary-arm64/Packages.gz
+ c7f3b20da8f87d8e5ef8975e7ee998ac88070dc96745e2be4c995bb74effb147 17607 main/binary-arm64/Packages
+ a49dd95b77fd05172e582a20d9715ed2c6adbe9edd7a11297745bbd2a2463d8d 5208 main/binary-arm64/Packages.gz
  2d9280dc69facccfa3cb4afdd2ff343823654aa30c3f80caef8624c68ab0927e 74 main/binary-arm64/Release

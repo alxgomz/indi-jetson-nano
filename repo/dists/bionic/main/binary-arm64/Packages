@@ -1,0 +1,456 @@
+Package: indi-bin
+Source: libindi
+Version: 2.2.6
+Architecture: arm64
+Maintainer: Jasem Mutlaq <mutlaqja@ikarustech.com>
+Installed-Size: 23308
+Depends: libc6 (>= 2.27), libcfitsio5 (>= 3.390~), libcurl3-gnutls (>= 7.16.2), libev4 (>= 1:4.04), libgcc1 (>= 1:4.2), libindi1, libnova-0.16-0, librtlsdr0, libstdc++6 (>= 7), libusb-1.0-0 (>= 2:1.0.9), libxisf, zlib1g (>= 1:1.1.4), libindi-data (>= 2.2.6)
+Conflicts: indi-astrolink4, indi-astromechfoc, indi-dreamfocuser, indi-spectracyber
+Replaces: indi-astrolink4, indi-astromechfoc, indi-dreamfocuser, indi-spectracyber
+Homepage: http://www.indilib.org/
+Priority: optional
+Section: misc
+Filename: pool/main/libi/libindi/indi-bin_2.2.6_arm64.deb
+Size: 3396472
+SHA256: 00be4c07490e178aec96c3484fdcc4791564eb697021a268ba14b8d8e6d6ef08
+SHA1: aea4b46d889902f2a21401b35421f0f24e23f6a9
+MD5sum: 261a824f7e0d3760b8e2a65c32de69ee
+Description: INDI server, drivers and tools
+ INDI (Instrument-Neutral Device Interface) is a distributed XML-based
+ control protocol designed to operate astronomical instrumentation.
+ INDI is small, flexible, easy to parse, scalable, and stateless.
+ It supports common DCS functions such as remote control, data acquisition,
+ monitoring, and a lot more.
+ .
+ This package contains the INDI server, the drivers for the supported
+ astronomical instrumentation, and other INDI tools.
+
+Package: indi-pentax
+Version: 1.1
+Architecture: arm64
+Maintainer: Karl Rees <indidev@karlrees.com>
+Installed-Size: 240
+Depends: libc6 (>= 2.17), libcfitsio5 (>= 3.390~), libgcc1 (>= 1:3.0), libindi1, libjpeg8 (>= 8c), libpktriggercord, libraw16 (>= 0.16.0), libstdc++6 (>= 7)
+Priority: extra
+Section: science
+Filename: pool/main/i/indi-pentax/indi-pentax_1.1_arm64.deb
+Size: 70612
+SHA256: 0243062771d3954ff4eed4cb33db752d6b1425b2b54f36967e1a38962684b133
+SHA1: 9cacb24d9cb86eaba27e2dae9025670ed56ee5bc
+MD5sum: aed660164f7bc5bb151c419e8283906f
+Description: INDI Pentax driver.
+ Driver for Pentax DSLR cameras.
+ .
+ This driver is compatible with any INDI client such as KStars or Xephem.
+
+Package: indi-playerone
+Version: 1.29
+Architecture: arm64
+Maintainer: Jasem Mutlaq <mutlaqja@ikarustech.com>
+Installed-Size: 372
+Depends: libc6 (>= 2.17), libgcc1 (>= 1:3.0), libindi1, libplayerone, libstdc++6 (>= 5)
+Priority: extra
+Section: science
+Filename: pool/main/i/indi-playerone/indi-playerone_1.29_arm64.deb
+Size: 85740
+SHA256: 1c2830bd37224e2922c44f93a5d9b3dd9efa9af81b3666c6fa6ad03feeec6aea
+SHA1: 235836f617b3589cf664bbd3c6368ca2e2181ada
+MD5sum: bc574bfd04d7ab6df51808235242cd6a
+Description: INDI Driver for Playerone based cameras
+ Driver for Playerone based cameras.
+ .
+ This driver is compatible with any INDI client such as KStars or Xephem.
+
+Package: indi-qhy
+Version: 2.7
+Architecture: arm64
+Maintainer: Jasem Mutlaq <mutlaqja@ikarustech.com>
+Installed-Size: 366
+Depends: libc6 (>= 2.17), libcfitsio5 (>= 3.390~), libgcc1 (>= 1:3.0), libindi1, libnova-0.16-0, libqhy, libstdc++6 (>= 6), libusb-1.0-0 (>= 2:1.0.8)
+Priority: extra
+Section: science
+Filename: pool/main/i/indi-qhy/indi-qhy_2.7_arm64.deb
+Size: 105452
+SHA256: c9fd0171361abc64615d42454a671ad6c8aaeacfb3793de17f2cbd9b50546b66
+SHA1: 732f0550e7c6654ecc86962fe7b3a2ec715a26c3
+MD5sum: cc7be1335e069b66beb093c355a93da6
+Description: INDI QHY Driver. This driver is compatible with any INDI client such as KStars or Xephem.
+
+Package: indi-toupbase
+Version: 2.4
+Architecture: arm64
+Maintainer: Jasem Mutlaq <mutlaqja@ikarustech.com>
+Installed-Size: 2277
+Depends: libc6 (>= 2.17), libgcc1 (>= 1:3.0), libindi1, libstdc++6 (>= 5), libtoupcam, libaltaircam, libbressercam, libogmacam, libsvbonycam, libtscam, libstarshootg, libnncam, libmallincam, libomegonprocam, libmeadecam
+Priority: extra
+Section: science
+Filename: pool/main/i/indi-toupbase/indi-toupbase_2.4_arm64.deb
+Size: 113720
+SHA256: 2fcde4b1b4e1f15f56a22e5390a8155a524769a8b9a0963a4c122c760099abcc
+SHA1: 4442a0a8beebcceaacc94a2b5d8a329ebcc6b61e
+MD5sum: 6dc99aa6ccc1854a22157896d82abe44
+Description: INDI Driver for Touptek based cameras
+ Driver for Touptek based cameras.
+ .
+ This driver is compatible with any INDI client such as KStars or Xephem.
+
+Package: libaltaircam
+Version: 62.33562.20261229
+Architecture: arm64
+Maintainer: Jasem Mutlaq <mutlaqja@ikarustech.com>
+Installed-Size: 9016
+Depends: libc6 (>= 2.17)
+Priority: extra
+Section: libs
+Filename: pool/main/liba/libaltaircam/libaltaircam_62.33562.20261229_arm64.deb
+Size: 1256852
+SHA256: 5410897a9ae4b029ec7b2880120010eb08444b8913a1613c46669f3cef5a8d50
+SHA1: a6b6900882cb9202cc00dcfcc7fffc28737f37bb
+MD5sum: 8f12cb1e536365edce1bd5503dfbd819
+Description: Library for Altair Astro Cameras.
+
+Package: libbressercam
+Version: 62.33562.20261229
+Architecture: arm64
+Maintainer: Jasem Mutlaq <mutlaqja@ikarustech.com>
+Installed-Size: 5904
+Depends: libc6 (>= 2.17)
+Priority: extra
+Section: libs
+Filename: pool/main/libb/libbressercam/libbressercam_62.33562.20261229_arm64.deb
+Size: 1325568
+SHA256: 323cfb25fb5c5a9d04e92f34622f115be4e6260e440a1acbc39bfffde069457e
+SHA1: 2bb8578e82ec0a7d765fb5968390147a0f573db2
+MD5sum: d62ed0d8834345ccddf505594cecddb1
+Description: Library for Bresser Cameras.
+
+Package: libindi-data
+Source: libindi
+Version: 2.2.6
+Architecture: all
+Maintainer: Jasem Mutlaq <mutlaqja@ikarustech.com>
+Installed-Size: 75
+Multi-Arch: foreign
+Homepage: http://www.indilib.org/
+Priority: optional
+Section: misc
+Filename: pool/main/libi/libindi/libindi-data_2.2.6_all.deb
+Size: 11272
+SHA256: fa4b21b9b146d20898f733ac8d86e7338532ddc700ee7281b33cbbf2cbbf6061
+SHA1: 26744983cd5268cf16e02782162e7705f914357e
+MD5sum: c948d93aaadcca5189facbb474e03ab5
+Description: Instrument-Neutral Device Interface library -- shared data
+ INDI (Instrument-Neutral Device Interface) is a distributed XML-based
+ control protocol designed to operate astronomical instrumentation.
+ INDI is small, flexible, easy to parse, scalable, and stateless.
+ It supports common DCS functions such as remote control, data acquisition,
+ monitoring, and a lot more.
+ .
+ This package contains the data files for the INDI library.
+
+Package: libindi-dev
+Source: libindi
+Version: 2.2.6
+Architecture: arm64
+Maintainer: Jasem Mutlaq <mutlaqja@ikarustech.com>
+Installed-Size: 10265
+Depends: libindi1 (= 2.2.6), libusb-1.0-0-dev
+Homepage: http://www.indilib.org/
+Priority: optional
+Section: libdevel
+Filename: pool/main/libi/libindi/libindi-dev_2.2.6_arm64.deb
+Size: 1041776
+SHA256: dd03f9c462931c8d2d23e7de487edf215327155095cff3fe97df8acbef7240ff
+SHA1: 57cec2762393ea52daaf0d3577719ea0bd938901
+MD5sum: 2941fcd87059b8e5a122dedafb201f97
+Description: Instrument-Neutral Device Interface library -- development files
+ INDI (Instrument-Neutral Device Interface) is a distributed XML-based
+ control protocol designed to operate astronomical instrumentation.
+ INDI is small, flexible, easy to parse, scalable, and stateless.
+ It supports common DCS functions such as remote control, data acquisition,
+ monitoring, and a lot more.
+ .
+ This package contains development headers and libraries for the INDI library.
+
+Package: libindi1
+Source: libindi
+Version: 2.2.6
+Architecture: arm64
+Maintainer: Jasem Mutlaq <mutlaqja@ikarustech.com>
+Installed-Size: 3308
+Depends: libc6 (>= 2.27), libcfitsio5 (>= 3.390~), libcurl3-gnutls (>= 7.16.2), libfftw3-double3 (>= 3.3.5), libgcc1 (>= 1:3.0), libgsl23, libgslcblas0, libjpeg8 (>= 8c), libnova-0.16-0, libogg0 (>= 1.0rc3), libstdc++6 (>= 6), libtheora0 (>= 1.0), libusb-1.0-0 (>= 2:1.0.9), libxisf, zlib1g (>= 1:1.1.4), libindi-data (>= 2.2.6), indi-bin (>= 2.2.6)
+Conflicts: libindi-plugins, libindi0, libindialignmentdriver1, libindidriver1
+Replaces: libindi-plugins, libindi0, libindialignmentdriver1, libindidriver1
+Multi-Arch: same
+Homepage: http://www.indilib.org/
+Priority: optional
+Section: libs
+Filename: pool/main/libi/libindi/libindi1_2.2.6_arm64.deb
+Size: 703868
+SHA256: 311b75ff713d89fc2548793da999dc228fefb49856df15009e6bd0ac9115dd5b
+SHA1: 19c7066cd3ac0e2494a530dd987b03c8da04f827
+MD5sum: cd7f84e333777a171220f29c0b2bad8f
+Description: Instrument-Neutral Device Interface library -- shared library
+ INDI (Instrument-Neutral Device Interface) is a distributed XML-based
+ control protocol designed to operate astronomical instrumentation.
+ INDI is small, flexible, easy to parse, scalable, and stateless.
+ It supports common DCS functions such as remote control, data acquisition,
+ monitoring, and a lot more.
+ .
+ This package contains the shared library.
+
+Package: libmallincam
+Version: 62.33562.20261229
+Architecture: arm64
+Maintainer: Jasem Mutlaq <mutlaqja@ikarustech.com>
+Installed-Size: 6292
+Depends: libc6 (>= 2.17)
+Priority: extra
+Section: libs
+Filename: pool/main/libm/libmallincam/libmallincam_62.33562.20261229_arm64.deb
+Size: 1068968
+SHA256: 0df028b496e2364be120358a369e75018b512133df67e9939c61a5045f9cd6ad
+SHA1: 55cd837046c15ab3bc9369e726831f1e46390ab9
+MD5sum: 743550bd8efd517b3d640fd7a092bfbc
+Description: Library for Mallincam Cameras.
+
+Package: libmeadecam
+Version: 60.32226.20260808
+Architecture: arm64
+Maintainer: Ben Gilsrud <bgilsrud@gmail.com>
+Installed-Size: 4560
+Depends: libc6 (>= 2.17), libtoupcam
+Priority: extra
+Section: libs
+Filename: pool/main/libm/libmeadecam/libmeadecam_60.32226.20260808_arm64.deb
+Size: 1150648
+SHA256: 1c031bf389baa2434188408eaddc5b4250f53a67293957d2b50f91b37e5b2fb1
+SHA1: 5a6017c71c21e300dc3a484d8bca06c47cd17be8
+MD5sum: 3e251e1114cc54edeb44f344b5efa50e
+Description: Library for Meade Touptek Cameras.
+
+Package: libnncam
+Version: 62.33562.20261229
+Architecture: arm64
+Maintainer: Jasem Mutlaq <mutlaqja@ikarustech.com>
+Installed-Size: 51961
+Depends: libc6 (>= 2.17)
+Priority: extra
+Section: libs
+Filename: pool/main/libn/libnncam/libnncam_62.33562.20261229_arm64.deb
+Size: 4189900
+SHA256: c561cbc900be4233fb1d83517c52168bc75f70b05c4d31ef38b7d08ea444d704
+SHA1: 9718bf0a6f0e8f9fec58321f383a8a3a2d1ed5b3
+MD5sum: bd54496a584806d1faef90a57769450b
+Description: Library for Nn Cameras.
+
+Package: libogmacam
+Version: 62.33562.20261229
+Architecture: arm64
+Maintainer: Jasem Mutlaq <mutlaqja@ikarustech.com>
+Installed-Size: 3965
+Depends: libc6 (>= 2.17)
+Priority: extra
+Section: libs
+Filename: pool/main/libo/libogmacam/libogmacam_62.33562.20261229_arm64.deb
+Size: 924076
+SHA256: 0418c851f8c77f131edd7be8302ca1c2508b8b6538b13715813f58e68ee0655d
+SHA1: b321d3e849ab1ae95aad155f67663fcde3c7aec6
+MD5sum: b76d725adee661f3116d035756689426
+Description: Library for OGMAVision Cameras.
+
+Package: libomegonprocam
+Version: 62.33562.20261229
+Architecture: arm64
+Maintainer: Jasem Mutlaq <mutlaqja@ikarustech.com>
+Installed-Size: 6261
+Depends: libc6 (>= 2.17)
+Priority: extra
+Section: libs
+Filename: pool/main/libo/libomegonprocam/libomegonprocam_62.33562.20261229_arm64.deb
+Size: 1084632
+SHA256: c9422b83d04eff0dd68c534fa29f08d29328982a2de7e7d18895ac1ecb922596
+SHA1: 4f1f4838bfff2ee4b9a76d7d5be40d15440dbafc
+MD5sum: 2504091325518b9f667fd1ea95db0b7e
+Description: Library for Omegon Pro Cameras.
+
+Package: libpktriggercord
+Version: 0.85.02
+Architecture: arm64
+Maintainer: Karl Rees <indidev@karlrees.com>
+Installed-Size: 229
+Depends: libc6 (>= 2.17)
+Priority: extra
+Section: libs
+Filename: pool/main/libp/libpktriggercord/libpktriggercord_0.85.02_arm64.deb
+Size: 46744
+SHA256: e6261bf46e91d6d285e827eb09f0b5a30de73aeb98e8b483d09612e7bed205d3
+SHA1: 52f2cd8195ce46ee39bdc96bc29596f737d724a7
+MD5sum: dbdd608e9aeeb1d48d7c558e985697e7
+Description: Library for Pentax cameras in MSC mode.
+ Uses pktrigercord - see http://pktriggercord.melda.info/.
+
+Package: libplayerone
+Version: 1.19
+Architecture: arm64
+Maintainer: Hiroshi SAITO <hiro3110g@gmail.com>
+Installed-Size: 621
+Depends: libc6 (>= 2.27), libgcc1 (>= 1:3.0), libstdc++6 (>= 6), libudev1 (>= 183), libusb-1.0-0 (>= 2:1.0.16)
+Priority: extra
+Section: libs
+Filename: pool/main/libp/libplayerone/libplayerone_1.19_arm64.deb
+Size: 164992
+SHA256: f27d5b96e2e30f57bd17e4b4e179e525221c1c83cb0631b800d3049d45a5341d
+SHA1: 0a0137ab107304881222eb2def321a0a22d25f1d
+MD5sum: 5224d09903db1ce2b36e6ae759b11cf4
+Description: Library for Player One Astronomy's Cameras
+
+Package: libqhy
+Version: 26.12.20
+Architecture: arm64
+Maintainer: Jasem Mutlaq <mutlaqja@ikarustech.com>
+Installed-Size: 18061
+Depends: libc6 (>= 2.17), libgcc1 (>= 1:3.0), libstdc++6 (>= 5), libusb-1.0-0 (>= 2:1.0.16), fxload
+Conflicts: firmware-ccd
+Replaces: firmware-ccd
+Priority: extra
+Section: libs
+Filename: pool/main/libq/libqhy/libqhy_26.12.20_arm64.deb
+Size: 1194484
+SHA256: 6279bc59b03aedbcc0b393a3ed21e3dc1ff1d4b9d420b290224ebd07009d3128
+SHA1: ac7776ca75a2a3c92eed11efb0966763a4fd604b
+MD5sum: 6243bc5bb1d35a5aa5d64f218748933c
+Description: libqhy provide libraries to access and control QHY CCDs and Filter Wheels.
+
+Package: libstarshootg
+Version: 60.32226.20260808
+Architecture: arm64
+Maintainer: Jasem Mutlaq <mutlaqja@ikarustech.com>
+Installed-Size: 3995
+Depends: libc6 (>= 2.17)
+Priority: extra
+Section: libs
+Filename: pool/main/libs/libstarshootg/libstarshootg_60.32226.20260808_arm64.deb
+Size: 870788
+SHA256: 6655ce142e4c9d9dd286caffa21d6f5a3db63a042e73f65d617eb9577279a963
+SHA1: 70201e3b72245c0370a4c0c83c3c38db5ba5b029
+MD5sum: 889dd1f0b769817756f9842e712f83b9
+Description: Library for Orion Starshoot G Cameras.
+
+Package: libsvbonycam
+Version: 62.33562.20261229
+Architecture: arm64
+Maintainer: Jasem Mutlaq <mutlaqja@ikarustech.com>
+Installed-Size: 3336
+Depends: libc6 (>= 2.17)
+Priority: extra
+Section: libs
+Filename: pool/main/libs/libsvbonycam/libsvbonycam_62.33562.20261229_arm64.deb
+Size: 882828
+SHA256: eb1bc94c86ef92b2e503cdbf8d8968e0b163dc38642f29665202e11ac4f38fe4
+SHA1: bb58748aaf1407cced8ece44ba9a8bb72f59af40
+MD5sum: d1629b3b73d8b8c63129bd5ab326b75c
+Description: Library for SVBONY Cameras.
+
+Package: libtoupcam
+Version: 62.33562.20261229
+Architecture: arm64
+Maintainer: Jasem Mutlaq <mutlaqja@ikarustech.com>
+Installed-Size: 51951
+Depends: libc6 (>= 2.17)
+Priority: extra
+Section: libs
+Filename: pool/main/libt/libtoupcam/libtoupcam_62.33562.20261229_arm64.deb
+Size: 4354180
+SHA256: 78f55aa8f87a5346ccecc9f6d4664aa34979115bb472e9314c9410108f68f4e6
+SHA1: b6f24ce143877dc19d7cb064dab5fad2e719cace
+MD5sum: 9bc49a2d5cf246269dc2d84322c7f746
+Description: Library for Touptek Cameras.
+
+Package: libtscam
+Version: 62.33562.20261229
+Architecture: arm64
+Maintainer: Jasem Mutlaq <mutlaqja@ikarustech.com>
+Installed-Size: 4699
+Depends: libc6 (>= 2.17)
+Priority: extra
+Section: libs
+Filename: pool/main/libt/libtscam/libtscam_62.33562.20261229_arm64.deb
+Size: 976392
+SHA256: 315bdc39ef9413b785e63f03a9f0d9ad0a842136e13713ad15264e1250bb77ac
+SHA1: 9ccbad7ae657a909ff7260b3d8f00945021a4080
+MD5sum: a656388f2eb1152f3be73d360121c08f
+Description: Library for Teleskop Cameras.
+
+Package: libxisf
+Version: 0.2.12-ubuntu1
+Architecture: arm64
+Maintainer: Dušan Poizl <nou@nouspiro.space>
+Installed-Size: 724
+Depends: libc6 (>= 2.17), libgcc1 (>= 1:4.2), libstdc++6 (>= 5.2)
+Conflicts: libxisf0
+Multi-Arch: same
+Homepage: https://gitea.nouspiro.space/nou/libXISF
+Priority: optional
+Section: libs
+Filename: pool/main/libx/libxisf/libxisf_0.2.12-ubuntu1_arm64.deb
+Size: 239168
+SHA256: 55371a85ee26e62486ad4ccb07851a1e22949bde8edd4df0ef0f2a07fa2f326c
+SHA1: 912f14e4111886d5389fff2476a46106576c09da
+MD5sum: 72c8b8d91af164ea4e0d8e579d8e98ce
+Description: Library to load and save XISF images
+ XISF is native format of PixInsight astroprocessing suite.
+ Extensible Image Serialization Format (XISF) is the native file format
+ of PixInsight. It is a free, open format for storage, management and
+ interchange of digital images and associated data.
+ .
+ This C++ library implements XISF specification 1.0 which can be found at
+ https://pixinsight.com/doc/docs/XISF-1.0-spec/XISF-1.0-spec.html
+
+Package: libxisf-dev
+Source: libxisf
+Version: 0.2.12-ubuntu1
+Architecture: arm64
+Maintainer: Dušan Poizl <nou@nouspiro.space>
+Installed-Size: 32
+Depends: libxisf (= 0.2.12-ubuntu1)
+Multi-Arch: same
+Homepage: https://gitea.nouspiro.space/nou/libXISF
+Priority: optional
+Section: libdevel
+Filename: pool/main/libx/libxisf/libxisf-dev_0.2.12-ubuntu1_arm64.deb
+Size: 7596
+SHA256: aaa044e53df49385b97062c5592e1a35cc51fa4bcb99dc296bcf1d1e8693c63f
+SHA1: 7ae9050c49d418fc0cc8ca6e2041a38cc26ab134
+MD5sum: 3d5b5b2b893159a5a565870bfca04661
+Description: Library to load and save XISF images development files
+ This package contain development files.
+ .
+ XISF is native format of PixInsight astroprocessing suite.
+ Extensible Image Serialization Format (XISF) is the native file format
+ of PixInsight. It is a free, open format for storage, management and
+ interchange of digital images and associated data.
+ .
+ This C++ library implements XISF specification 1.0 which can be found at
+ https://pixinsight.com/doc/docs/XISF-1.0-spec/XISF-1.0-spec.html
+
+Package: phd2
+Version: 2.6.14
+Architecture: arm64
+Maintainer: Patrick Chevalley <pch@ap-i.net>
+Installed-Size: 96259
+Depends: libc6 (>= 2.27), libcfitsio5 (>= 3.390~), libcurl3-gnutls (>= 7.16.2), libgcc1 (>= 1:4.0), libindi1, libnova-0.16-0, libopencv-core3.2, libopencv-imgproc3.2, libopencv-videoio3.2, libplayerone, libstdc++6 (>= 6), libusb-1.0-0 (>= 2:1.0.16), libwxbase3.0-0v5 (>= 3.0.4+dfsg), libwxgtk3.0-0v5 (>= 3.0.4+dfsg), libx11-6
+Suggests: indi-bin
+Homepage: http://openphdguiding.org/
+Priority: optional
+Section: education
+Filename: pool/main/p/phd2/phd2_2.6.14_arm64.deb
+Size: 23849788
+SHA256: 9b7a8f6c3d7835eaaedfda602f0797576fc4cd1d9b9f76ef99a4aa0ecd35dcc8
+SHA1: 07d483ad9fc0ceb0df576bf26f53f8a48e6a85d2
+MD5sum: 795dfab271f83a30bfe2c2154cee2013
+Description: PHD Guiding, auto-guiding of your telescope
+ PHD Guiding is designed to be "Push Here Dummy" simple, yet provide powerful,
+ intelligent auto-guiding of your telescope.
+ Connect your mount, your camera, select a star, and start guiding. That's it!
+
